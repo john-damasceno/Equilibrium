@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equilibrium - Calculadora de Precificacao e Ponto de Equilibrio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#1e2a5a',950:'#0f172a' }
+          },
+          fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-navy-950 text-white">
+  <header class="border-b border-navy-800 bg-navy-900">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-2xl font-bold tracking-tight">Equilibrium</h1>
+      <nav class="flex gap-4 text-sm">
+        <a href="login.html" class="hover:text-blue-300">Entrar</a>
+        <a href="register.html" class="hover:text-blue-300">Cadastrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <section class="bg-navy-900 rounded-2xl p-6 shadow-lg">
+      <h2 class="text-xl font-semibold mb-4">Dados de Entrada</h2>
+      <div class="space-y-4">
+        <div>
+          <label for="fixedCosts" class="block text-sm mb-1">Custos Fixos Mensais Totais (R$)</label>
+          <input id="fixedCosts" type="number" min="0" step="0.01" class="w-full rounded-lg bg-navy-800 border border-navy-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="0,00" />
+        </div>
+        <div>
+          <label for="variableCost" class="block text-sm mb-1">Custo Variavel Unitario (R$)</label>
+          <input id="variableCost" type="number" min="0" step="0.01" class="w-full rounded-lg bg-navy-800 border border-navy-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="0,00" />
+        </div>
+        <div>
+          <label for="feePercent" class="block text-sm mb-1">Taxas Percentuais sobre Venda (%)</label>
+          <input id="feePercent" type="number" min="0" step="0.01" class="w-full rounded-lg bg-navy-800 border border-navy-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="0" />
+        </div>
+        <div>
+          <label for="profitPercent" class="block text-sm mb-1">Margem de Lucro Liquida Desejada (%)</label>
+          <input id="profitPercent" type="number" min="0" step="0.01" class="w-full rounded-lg bg-navy-800 border border-navy-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="0" />
+        </div>
+        <div>
+          <label for="scenarioName" class="block text-sm mb-1">Nome do Cenario</label>
+          <input id="scenarioName" type="text" class="w-full rounded-lg bg-navy-800 border border-navy-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Meu cenario" />
+        </div>
+        <button id="saveScenarioBtn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 rounded-lg transition">Salvar Cenario</button>
+      </div>
+
+      <div id="errorBox" class="hidden mt-4 p-3 rounded-lg bg-red-600/20 border border-red-500 text-red-200 text-sm"></div>
+
+      <div id="results" class="mt-6"></div>
+    </section>
+
+    <section class="space-y-6">
+      <div class="bg-navy-900 rounded-2xl p-6 shadow-lg">
+        <h2 class="text-xl font-semibold mb-4">Grafico de Ponto de Equilibrio</h2>
+        <div class="h-72">
+          <canvas id="breakEvenChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-navy-900 rounded-2xl p-6 shadow-lg">
+        <h2 class="text-xl font-semibold mb-4">Cenarios Salvos</h2>
+        <div id="scenarioList" class="space-y-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-blue-300 py-6">
+    Equilibrium &copy; 2026
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
